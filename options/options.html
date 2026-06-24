@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>远程存储设置</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>远程存储设置</h1>
+      <p class="intro">
+        配置 WebDAV 或 S3（兼容）存储后，可在解析文章的弹窗中点击“上传到远程存储”，
+        将 Markdown 文档与文章图片一并上传。可同时启用多个目标。
+      </p>
+
+      <!-- WebDAV -->
+      <section class="card">
+        <div class="card-header">
+          <label class="switch">
+            <input type="checkbox" id="webdav-enabled" />
+            <span>启用 WebDAV</span>
+          </label>
+        </div>
+        <div class="field">
+          <label for="webdav-url">服务器地址</label>
+          <input type="text" id="webdav-url" placeholder="https://dav.example.com/dav/" />
+          <small>WebDAV 根地址，文件将相对此地址上传。</small>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="webdav-username">用户名</label>
+            <input type="text" id="webdav-username" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="webdav-password">密码</label>
+            <input type="password" id="webdav-password" autocomplete="off" />
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn-secondary" id="test-webdav">测试连接</button>
+          <span class="inline-status" id="webdav-status"></span>
+        </div>
+      </section>
+
+      <!-- S3 -->
+      <section class="card">
+        <div class="card-header">
+          <label class="switch">
+            <input type="checkbox" id="s3-enabled" />
+            <span>启用 S3（兼容）</span>
+          </label>
+        </div>
+        <div class="field">
+          <label for="s3-endpoint">Endpoint</label>
+          <input
+            type="text"
+            id="s3-endpoint"
+            placeholder="https://s3.amazonaws.com 或 https://minio.example.com"
+          />
+          <small>AWS 可用 https://s3.&lt;region&gt;.amazonaws.com；自建/兼容服务填写其访问地址。</small>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="s3-bucket">Bucket</label>
+            <input type="text" id="s3-bucket" />
+          </div>
+          <div class="field">
+            <label for="s3-region">Region</label>
+            <input type="text" id="s3-region" placeholder="us-east-1" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="s3-access-key">Access Key ID</label>
+            <input type="text" id="s3-access-key" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="s3-secret-key">Secret Access Key</label>
+            <input type="password" id="s3-secret-key" autocomplete="off" />
+          </div>
+        </div>
+        <div class="field">
+          <label class="switch">
+            <input type="checkbox" id="s3-path-style" />
+            <span>使用 Path-Style（MinIO 等自建服务建议开启）</span>
+          </label>
+        </div>
+        <div class="actions">
+          <button class="btn-secondary" id="test-s3">测试连接</button>
+          <span class="inline-status" id="s3-status"></span>
+        </div>
+      </section>
+
+      <!-- 上传路径 -->
+      <section class="card">
+        <div class="card-header"><strong>上传路径</strong></div>
+        <div class="field">
+          <label for="path-md">Markdown 目录</label>
+          <input type="text" id="path-md" placeholder="src/zh/news" />
+          <small>文档将上传到「该目录/文件名.md」。</small>
+        </div>
+        <div class="field">
+          <label for="path-img">图片目录</label>
+          <input type="text" id="path-img" placeholder="src/.vuepress/public/assets/img" />
+          <small>
+            图片将上传到「该目录/分类/文件名-序号.扩展名」。请确保该目录在网站中对应
+            <code>/assets/img</code> 访问路径，文档内的图片引用才能正确显示。
+          </small>
+        </div>
+      </section>
+
+      <div class="footer">
+        <button class="btn-primary" id="save">保存设置</button>
+        <span class="inline-status" id="save-status"></span>
+      </div>
+    </div>
+    <script src="options.js"></script>
+  </body>
+</html>

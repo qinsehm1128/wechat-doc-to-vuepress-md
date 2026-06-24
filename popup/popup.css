@@ -82,6 +82,53 @@ body {
 #img-download:hover {
   background-color: #329a4a;
 }
+/* 上传到远程存储 */
+.upload-button,
+.settings-button {
+  padding: 10px;
+  border-radius: 4px;
+  text-align: center;
+  cursor: pointer;
+  color: white;
+  margin: 0;
+}
+.upload-button {
+  flex: 1;
+  background-color: #7c3aed;
+}
+.upload-button:hover {
+  background-color: #6d28d9;
+}
+.settings-button {
+  flex: 0 0 auto;
+  width: 70px;
+  background-color: #64748b;
+}
+.settings-button:hover {
+  background-color: #475569;
+}
+.upload-button.disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+/* 上传状态提示 */
+.upload-status {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  min-height: 16px;
+  word-break: break-all;
+}
+.upload-status.success {
+  color: #16a34a;
+}
+.upload-status.error {
+  color: #dc2626;
+}
+.upload-status.pending {
+  color: #64748b;
+}
 /* 定义按钮禁用时的样式 */
 #img-download.disabled {
   background-color: #cccccc;
